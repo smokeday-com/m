@@ -216,7 +216,12 @@ class Image implements LocalInterface
      */
     public function getPath()
     {
-        return $this->context->getPath() . DIRECTORY_SEPARATOR . $this->getImageInfo();
+        # 2026-12-27
+        # 1) "Adapt `Magento\Catalog\Model\View\Asset\Image` to Windows per mage2.pro/t/6412 and mage2.pro/t/6573":
+        # https://github.com/smokeday-com/m/issues/83
+        # 2) "How to adapt `Magento\Catalog\Model\View\Asset\Image::getPath()` to Windows in Magento ≥ 2.3.0?":
+        # https://mage2.pro/t/6573
+        return $this->context->getPath() . '/' . $this->getImageInfo();
     }
 
     /**
@@ -303,7 +308,13 @@ class Image implements LocalInterface
 		# https://github.com/mydreamday-fi/site/issues/18
 		# 3.3) "The `Swissup_Pagespeed` module breaks URLs of categories' images in Windows":
 		# https://github.com/mydreamday-fi/site/issues/17
-        return "{$this->getModule()}/{$this->getMiscPath()}" . $this->getFilePath();
+		# 2026-12-27
+		# "Adapt `Magento\Catalog\Model\View\Asset\Image` to Windows per mage2.pro/t/6412 and mage2.pro/t/6573":
+		# https://github.com/smokeday-com/m/issues/83
+        $path = $this->getModule()
+            . '/' . $this->getMiscPath()
+            . '/' . $this->getFilePath();
+        return preg_replace('|\Q/\E+|', '/', $path);
     }
 
     /**
