@@ -839,7 +839,5 @@ abstract class AbstractTemplate extends AbstractModel implements TemplateTypesIn
         parent::beforeSave();
         return $this;
     }
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (APSB26-146 / VULN-39341, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/86, remove >= 2.4.7-p11)
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (APSB26-146 / VULN-39341, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/86, remove >= 2.4.7-p11)
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
 }
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (APSB26-146 / VULN-39341, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/86, remove >= 2.4.7-p11)

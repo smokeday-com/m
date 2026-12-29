@@ -54,10 +54,6 @@
 # 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/lib/web/underscore.js
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
-# 2) "How to adapt `pub/get.php` to Windows in Magento ≥ 2.4.2?" https://mage2.pro/t/6415
-!/pub/get.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/86
@@ -65,6 +61,10 @@
 # https://adobe.com/trust/security/products/commerce/apsb26-146.html
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
 !/pub/errors/processor.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
+# 2) "How to adapt `pub/get.php` to Windows in Magento ≥ 2.4.2?" https://mage2.pro/t/6415
+!/pub/get.php
 # 2026-10-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Restore pub/static/.htaccess and track !/pub/static/.htaccess in .gitignore for static file signing (dev/static/sign = 1)":
 # https://github.com/smokeday-com/m/issues/44
@@ -115,12 +115,6 @@
 # https://github.com/smokeday-com/m/issues/20
 !/vendor/magefan/module-blog/Block/Catalog/Product/RelatedPosts.php
 !/vendor/magefan/module-blog/Block/Post/PostList/AbstractList.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Record pre-existing 2026-10-15 Adobe security hotfix via two-step clean baseline":
-# https://github.com/smokeday-com/m/issues/87
-# 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/framework/Escaper.php
 # 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Prevent App\Cache::clean() from wiping Redis DB 1 (page_cache) during setup:di:compile and add Origin-direct fallback to Warmer when Cloudflare Edge returns HIT with in_fpc=false":
 # https://github.com/smokeday-com/m/issues/42
@@ -146,7 +140,19 @@
 # https://github.com/smokeday-com/m/issues/87
 # 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/framework/Escaper.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-10-15 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/87
+# 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/framework/Filter/Template.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/framework/Filter/Template/DeferredDirectiveRegistry.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to fix catalog images in Magento ≥ 2.3.5 in Windows?" https://mage2.pro/t/6210
@@ -238,6 +244,38 @@
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-backup/Controller/Adminhtml/Index/Rollback.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
+# https://github.com/smokeday-com/m/issues/27
+!/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-inventory/Model/ResourceModel/Stock/Item.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-inventory/Observer/SaveInventoryDataObserver.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-url-rewrite-graph-ql/etc/di.xml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-url-rewrite-graph-ql/Plugin/Model/Resolver/EntityUrlExcludeDisabledProductPlugin.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
+# https://github.com/smokeday-com/m/issues/29
+!/vendor/magento/module-catalog-widget/Block/Product/ProductsList.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
 # https://github.com/smokeday-com/m/issues/29
 !/vendor/magento/module-catalog/Block/Product/ProductList/Related.php
@@ -283,32 +321,6 @@
 # 3.3) "The `Swissup_Pagespeed` module breaks URLs of categories' images in Windows":
 # https://github.com/mydreamday-fi/site/issues/17
 !/vendor/magento/module-catalog/Model/View/Asset/Image.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
-# https://github.com/smokeday-com/m/issues/27
-!/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
-# https://github.com/smokeday-com/m/issues/88
-# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-catalog-inventory/Model/ResourceModel/Stock/Item.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
-# https://github.com/smokeday-com/m/issues/88
-# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-catalog-inventory/Observer/SaveInventoryDataObserver.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
-# https://github.com/smokeday-com/m/issues/88
-# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-catalog-url-rewrite-graph-ql/etc/di.xml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
-# https://github.com/smokeday-com/m/issues/29
-!/vendor/magento/module-catalog-widget/Block/Product/ProductsList.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Optimize Auctane_Api (ShipStation) carrier rate collection with Redis caching and empty address guard, and skip setCollectShippingRates(true) inside POST /checkout/cart/add":
 # https://github.com/smokeday-com/m/issues/22
@@ -397,6 +409,12 @@
 # https://github.com/smokeday-com/m/issues/88
 # 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-customer-graph-ql/Model/Context/AddUserInfoToContext.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-customer/Controller/Account/Edit.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
@@ -441,11 +459,11 @@
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-customer/Model/ForgotPasswordToken/GetCustomerByToken.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
-# https://github.com/smokeday-com/m/issues/88
-# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-customer-graph-ql/Model/Context/AddUserInfoToContext.php
+!/vendor/magento/module-customer/Model/Plugin/CustomerRepository/RestrictedFieldsPlugin.php
 # 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Eliminate all-category FPC eviction fan-out in Magento_Elasticsearch IndexerHandler::updateCacheContext() and Category\Product\Action\Rows":
 # https://github.com/smokeday-com/m/issues/41
@@ -471,6 +489,12 @@
 # 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-email/Model/Template/Filter.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-email/Model/Template/Validator.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/88
@@ -552,6 +576,12 @@
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-persistent/etc/di.xml
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-persistent/Model/Plugin/AllowPersistentCustomerGuestCart.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/88
 # 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
@@ -569,6 +599,12 @@
 # 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-quote/i18n/en_US.csv
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GetGuestCart.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/88
@@ -657,39 +693,3 @@
 # 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-translation/Model/Inline/Parser.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
-# https://github.com/smokeday-com/m/issues/89
-# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/framework/Filter/Template/DeferredDirectiveRegistry.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
-# https://github.com/smokeday-com/m/issues/89
-# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-catalog-url-rewrite-graph-ql/Plugin/Model/Resolver/EntityUrlExcludeDisabledProductPlugin.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
-# https://github.com/smokeday-com/m/issues/89
-# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-customer/Model/Plugin/CustomerRepository/RestrictedFieldsPlugin.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
-# https://github.com/smokeday-com/m/issues/89
-# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-email/Model/Template/Validator.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
-# https://github.com/smokeday-com/m/issues/89
-# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-persistent/Model/Plugin/AllowPersistentCustomerGuestCart.php
-# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
-# https://github.com/smokeday-com/m/issues/89
-# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
-# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
-!/vendor/magento/module-quote/Model/GuestCart/GetGuestCart.php
