@@ -131,6 +131,7 @@ class FlushCacheByTags implements ObserverInterface
      * @param string $eventName
      * @return string[]
      */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
     private function resolveMassProductActionTags(Observer $observer, string $eventName): array
     {
         $productIds = [];
@@ -144,6 +145,7 @@ class FlushCacheByTags implements ObserverInterface
                 if (is_array($helperIds)) {
                     $productIds = $helperIds;
                 }
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             }
         } catch (\Throwable $e) {
             $productIds = [];

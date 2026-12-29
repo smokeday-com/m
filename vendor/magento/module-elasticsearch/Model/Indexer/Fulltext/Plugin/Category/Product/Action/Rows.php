@@ -91,6 +91,7 @@ class Rows
                 }
 
                 $productIds = array_merge([], ...$productIds);
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             }
             if (!empty($productIds)) {
                 $indexer->getView()->getChangelog()->addList($productIds);

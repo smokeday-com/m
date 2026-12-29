@@ -148,6 +148,7 @@ class Rows extends \Magento\Catalog\Model\Indexer\Category\Product\AbstractActio
                 }
             }
 
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             $indexSnapshotAfter = $this->getIndexSnapshotForProducts($idsToBeReIndexed);
             $affectedCategories = $this->getDiffCategoryIds($indexSnapshotBefore, $indexSnapshotAfter);
 
@@ -338,6 +339,7 @@ class Rows extends \Magento\Catalog\Model\Indexer\Category\Product\AbstractActio
         if (empty($productIds)) {
             return [];
         }
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
         $snapshot = [];
         foreach ($this->storeManager->getStores() as $store) {
             $storeId = (int)$store->getId();

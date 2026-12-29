@@ -36,6 +36,7 @@ class Grid extends \Magento\Backend\Block\Widget\Grid\Extended
      *
      * @return void
      */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
     protected function _preparePage()
     {
         # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
@@ -43,4 +44,5 @@ class Grid extends \Magento\Backend\Block\Widget\Grid\Extended
         # https://github.com/smokeday-com/m/issues/17
         $this->getCollection()->setPageSize((int)$this->getParam($this->getVarNameLimit(), $this->_defaultLimit));
     }
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
 }

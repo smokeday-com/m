@@ -120,15 +120,18 @@ class SaveHandler implements ExtensionInterface
             # "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
             # https://github.com/smokeday-com/m/issues/27
             if (!isset($categoryPositions[$categoryId])) {
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
                 $categoryPositions[$categoryId] = [
                     'category_id' => $categoryId,
                     'position' => $newCategoryPosition['position'],
                 ];
                 continue;
             }
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             if ((int)$newCategoryPosition['position'] !== 0 || !isset($categoryPositions[$categoryId]['position'])) {
                 $categoryPositions[$categoryId]['position'] = $newCategoryPosition['position'];
             }
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
         }
         $result = array_values($categoryPositions);
 

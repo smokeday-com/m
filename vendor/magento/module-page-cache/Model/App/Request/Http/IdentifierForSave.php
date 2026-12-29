@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Magento\PageCache\Model\App\Request\Http;
 
 use Magento\Framework\App\Http\Context;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
 use Magento\Framework\App\ObjectManager;
 use Magento\Framework\App\PageCache\Identifier;
 use Magento\Framework\App\Request\Http;
@@ -57,6 +58,7 @@ class IdentifierForSave implements IdentifierInterface
         $identifier = ObjectManager::getInstance()->get(Identifier::class);
         $data = [
             $this->request->isSecure(),
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             $identifier->getNormalizedUriString((string) $this->request->getUriString()),
             $this->context->getVaryString()
         ];

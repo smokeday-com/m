@@ -657,3 +657,39 @@
 # 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-translation/Model/Inline/Parser.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/framework/Filter/Template/DeferredDirectiveRegistry.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-url-rewrite-graph-ql/Plugin/Model/Resolver/EntityUrlExcludeDisabledProductPlugin.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-customer/Model/Plugin/CustomerRepository/RestrictedFieldsPlugin.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-email/Model/Template/Validator.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-persistent/Model/Plugin/AllowPersistentCustomerGuestCart.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Track 6 Adobe hotfix-added PHP classes and align remaining 20 hunk comments":
+# https://github.com/smokeday-com/m/issues/89
+# 2) Added earlier on Smokeday by official Adobe security hotfix (2026-09-30 / 2026-10-15).
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GetGuestCart.php

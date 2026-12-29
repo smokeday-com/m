@@ -131,6 +131,7 @@ class Rows extends \Magento\Catalog\Model\Indexer\Category\Product\AbstractActio
         if (!$indexer->isScheduled()
             || ($indexer->isScheduled() && !$useTempTable)
             || ($indexer->isScheduled() && $useTempTable && !$workingState)) {
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             $indexSnapshotBefore = $this->getIndexSnapshotForCategories($this->limitationByCategories);
             if ($useTempTable && !$workingState && $indexer->isScheduled()) {
                 foreach ($this->storeManager->getStores() as $store) {
@@ -165,6 +166,7 @@ class Rows extends \Magento\Catalog\Model\Indexer\Category\Product\AbstractActio
                 }
             }
 
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             $indexSnapshotAfter = $this->getIndexSnapshotForCategories($this->limitationByCategories);
             $affectedCategories = $this->getDiffCategoryIds($indexSnapshotBefore, $indexSnapshotAfter);
             $this->affectedProductIds = $this->getDiffProductIds($indexSnapshotBefore, $indexSnapshotAfter);
@@ -173,6 +175,7 @@ class Rows extends \Magento\Catalog\Model\Indexer\Category\Product\AbstractActio
                 $this->registerCategories($affectedCategories);
                 $this->eventManager->dispatch('clean_cache_by_tags', ['object' => $this->cacheContext]);
             }
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
         }
 
         return $this;

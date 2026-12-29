@@ -160,6 +160,7 @@ class Identifier implements IdentifierInterface
                 $baseUri = $this->normalizeProductCategoryUri(substr($uriString, 0, $hashPos));
                 return $baseUri . substr($uriString, $hashPos);
             }
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (https://github.com/smokeday-com/m/issues/89, remove >= 2.4.7-p11)
             return $this->normalizeProductCategoryUri($uriString);
         }
         $baseUri = $this->normalizeProductCategoryUri(substr($uriString, 0, $qPos));
