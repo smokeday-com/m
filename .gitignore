@@ -52,6 +52,13 @@
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to adapt `pub/get.php` to Windows in Magento ≥ 2.4.2?" https://mage2.pro/t/6415
 !/pub/get.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/pub/errors/processor.php
 # 2026-10-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Restore pub/static/.htaccess and track !/pub/static/.htaccess in .gitignore for static file signing (dev/static/sign = 1)":
 # https://github.com/smokeday-com/m/issues/44
@@ -137,17 +144,45 @@
 # "Raise PhpCookieManager::MAX_NUM_COOKIES from 50 to 150 to prevent system.log warning spam caused by 39 third-party marketing cookies":
 # https://github.com/smokeday-com/m/issues/10
 !/vendor/magento/framework/Stdlib/Cookie/PhpCookieManager.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/framework/View/Element/BlockFactory.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to fix the «Invalid template file» / «require_js.phtml» failure for Magento ≥ 2.4.5 in Windows?"
 # https://mage2.pro/t/6339
 !/vendor/magento/framework/View/Element/Template/File/Validator.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/framework/View/Layout/Generator/Block.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/framework/Webapi/ErrorProcessor.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Eliminate redundant COUNT(DISTINCT) full-table scans on Dashboard grids and enable BLOCK_HTML caching on Customers Most grid":
 # https://github.com/smokeday-com/m/issues/17
 !/vendor/magento/module-backend/Block/Dashboard/Grid.php
 !/vendor/magento/module-backend/Block/Dashboard/Tab/Customers/Most.php
 !/vendor/magento/module-backend/view/adminhtml/templates/dashboard/grid.phtml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/module-backend/Model/Widget/Grid/Row/UrlGeneratorFactory.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
 # https://github.com/smokeday-com/m/issues/29
@@ -218,6 +253,34 @@
 # https://github.com/smokeday-com/m/issues/41
 !/vendor/magento/module-elasticsearch/Model/Indexer/IndexerHandler.php
 !/vendor/magento/module-elasticsearch/Model/Indexer/Fulltext/Plugin/Category/Product/Action/Rows.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/module-email/Block/Adminhtml/Template/Preview.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/module-email/Model/AbstractTemplate.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/module-newsletter/Block/Adminhtml/Queue/Preview.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/86
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 13:44:04 +0000) from official Adobe hotfix APSB26-146 / VULN-39341:
+# https://adobe.com/trust/security/products/commerce/apsb26-146.html
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
+!/vendor/magento/module-newsletter/Block/Adminhtml/Template/Preview.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
 # https://github.com/smokeday-com/m/issues/19
