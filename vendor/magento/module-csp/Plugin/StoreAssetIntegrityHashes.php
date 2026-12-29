@@ -1,7 +1,7 @@
 <?php
 /**
- * Copyright 2025 Adobe
- * All Rights Reserved.
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
  */
 declare(strict_types=1);
 
@@ -10,8 +10,7 @@ namespace Magento\Csp\Plugin;
 use Magento\Deploy\Service\DeployStaticContent;
 use Magento\Csp\Model\SubresourceIntegrityCollector;
 use Magento\Csp\Model\SubresourceIntegrityRepositoryPool;
-use Psr\Log\LoggerInterface;
-use Magento\Framework\App\ObjectManager;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
 
 /**
  * Plugin that stores generated integrity hashes for all assets.
@@ -27,26 +26,20 @@ class StoreAssetIntegrityHashes
      * @var SubresourceIntegrityRepositoryPool
      */
     private SubresourceIntegrityRepositoryPool $integrityRepositoryPool;
-
-    /**
-     * @var LoggerInterface
-     */
-    private LoggerInterface $logger;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
 
     /**
      * @param SubresourceIntegrityCollector $integrityCollector
      * @param SubresourceIntegrityRepositoryPool $integrityRepositoryPool
-     * @param LoggerInterface|null $logger
      */
     public function __construct(
         SubresourceIntegrityCollector $integrityCollector,
-        SubresourceIntegrityRepositoryPool $integrityRepositoryPool,
-        ?LoggerInterface $logger = null
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        SubresourceIntegrityRepositoryPool $integrityRepositoryPool
     ) {
         $this->integrityCollector = $integrityCollector;
         $this->integrityRepositoryPool = $integrityRepositoryPool;
-        $this->logger = $logger ??
-            ObjectManager::getInstance()->get(LoggerInterface::class);
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
     }
 
     /**
@@ -66,19 +59,19 @@ class StoreAssetIntegrityHashes
         array $options
     ): void {
         $bunches = [];
-        $integrityHashes = $this->integrityCollector->release();
 
-        foreach ($integrityHashes as $integrity) {
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        foreach ($this->integrityCollector->release() as $integrity) {
             $area = explode("/", $integrity->getPath())[0];
+
             $bunches[$area][] = $integrity;
         }
 
         foreach ($bunches as $area => $bunch) {
-            try {
-                $this->integrityRepositoryPool->get($area)->saveBunch($bunch);
-            } catch (\Exception $e) {
-                $this->logger->error('SRI Store: Failed saving ' . $area . ': ' . $e->getMessage());
-            }
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+            $this->integrityRepositoryPool->get($area)
+                ->saveBunch($bunch);
         }
     }
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
 }

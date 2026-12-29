@@ -1,23 +1,30 @@
 <?php
 /**
- * Copyright 2024 Adobe
- * All Rights Reserved.
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
  */
 declare(strict_types=1);
 
 namespace Magento\Csp\Model;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
 
-use Magento\Framework\App\ObjectManager;
 use Magento\Framework\App\CacheInterface;
 use Magento\Framework\Serialize\SerializerInterface;
-use Magento\Csp\Model\SubresourceIntegrity\StorageInterface;
-use Magento\Csp\Model\SubresourceIntegrityFactory;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
 
 /**
- * Class contains methods equivalent to repository design to manage SRI hashes.
+ * Class contains methods equivalent to repository design to manage SRI hashes in cache.
  */
 class SubresourceIntegrityRepository
 {
+    /**
+     * Cache prefix.
+     *
+     * @var string
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+    private const CACHE_PREFIX = 'INTEGRITY';
+
     /**
      * @var array|null
      */
@@ -29,19 +36,15 @@ class SubresourceIntegrityRepository
     private ?string $context;
 
     /**
-     * @var SerializerInterface
-     */
-    private SerializerInterface $serializer;
-
-    /**
      * @var CacheInterface
      */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
     private CacheInterface $cache;
 
     /**
-     * @var StorageInterface
+     * @var SerializerInterface
      */
-    private StorageInterface $storage;
+    private SerializerInterface $serializer;
 
     /**
      * @var SubresourceIntegrityFactory
@@ -53,25 +56,19 @@ class SubresourceIntegrityRepository
      * @param SerializerInterface $serializer
      * @param SubresourceIntegrityFactory $integrityFactory
      * @param string|null $context
-     * @param StorageInterface|null $storage
-     *
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function __construct(
         CacheInterface $cache,
         SerializerInterface $serializer,
         SubresourceIntegrityFactory $integrityFactory,
-        ?string $context = null,
-        ?StorageInterface $storage = null
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        ?string $context = null
     ) {
         $this->cache = $cache;
         $this->serializer = $serializer;
         $this->integrityFactory = $integrityFactory;
         $this->context = $context;
-
-        $this->storage = $storage ?? ObjectManager::getInstance()->get(
-            StorageInterface::class
-        );
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
     }
 
     /**
@@ -83,7 +80,21 @@ class SubresourceIntegrityRepository
      */
     public function getByPath(string $path): ?SubresourceIntegrity
     {
-        return $this->getData()[$path] ?? null;
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        $data = $this->getData();
+
+        if (isset($data[$path])) {
+            return $this->integrityFactory->create(
+                [
+                    "data" => [
+                        "path" => $path,
+                        "hash" => $data[$path]
+                    ]
+                ]
+            );
+        }
+
+        return null;
     }
 
     /**
@@ -93,7 +104,21 @@ class SubresourceIntegrityRepository
      */
     public function getAll(): array
     {
-        return array_values($this->getData());
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        $result = [];
+
+        foreach ($this->getData() as $path => $hash) {
+            $result[] = $this->integrityFactory->create(
+                [
+                    "data" => [
+                        "path" => $path,
+                        "hash" => $hash
+                    ]
+                ]
+            );
+        }
+
+        return $result;
     }
 
     /**
@@ -107,16 +132,15 @@ class SubresourceIntegrityRepository
     {
         $data = $this->getData();
 
-        $data[$integrity->getPath()] = $integrity;
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        $data[$integrity->getPath()] = $integrity->getHash();
 
         $this->data = $data;
 
-        // Transform the data before saving.
-        $transformedData = array_map(fn($integrity) => $integrity->getHash(), $this->data);
-
-        return $this->storage->save(
-            $this->serializer->serialize($transformedData),
-            $this->context
+        return $this->cache->save(
+            $this->serializer->serialize($this->data),
+            $this->getCacheKey(),
+            [self::CACHE_PREFIX]
         );
     }
 
@@ -132,17 +156,17 @@ class SubresourceIntegrityRepository
         $data = $this->getData();
 
         foreach ($bunch as $integrity) {
-            $data[$integrity->getPath()] = $integrity;
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+            $data[$integrity->getPath()] = $integrity->getHash();
         }
 
         $this->data = $data;
 
-        // Transform the data before saving.
-        $transformedData = array_map(fn($integrity) => $integrity->getHash(), $this->data);
-
-        return $this->storage->save(
-            $this->serializer->serialize($transformedData),
-            $this->context
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        return $this->cache->save(
+            $this->serializer->serialize($this->data),
+            $this->getCacheKey(),
+            [self::CACHE_PREFIX]
         );
     }
 
@@ -155,7 +179,10 @@ class SubresourceIntegrityRepository
     {
         $this->data = null;
 
-        return $this->storage->remove($this->context);
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        return $this->cache->remove(
+            $this->getCacheKey()
+        );
     }
 
     /**
@@ -166,15 +193,30 @@ class SubresourceIntegrityRepository
     private function getData(): array
     {
         if ($this->data === null) {
-            $rawData = $this->storage->load($this->context);
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+            $cache = $this->cache->load($this->getCacheKey());
 
-            $this->data = $rawData ? $this->serializer->unserialize($rawData) : [];
-
-            foreach ($this->data as $path => $hash) {
-                $this->data[$path] = new SubresourceIntegrity(["path" => $path, "hash" => $hash]);
-            }
+            $this->data = $cache ? $this->serializer->unserialize($cache) : [];
         }
 
         return $this->data;
+    }
+
+    /**
+     * Gets a cache key based on current context.
+     *
+     * @return string
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+    private function getCacheKey(): string
+    {
+        $cacheKey = self::CACHE_PREFIX;
+
+        if ($this->context) {
+            $cacheKey .= "_" . $this->context;
+        }
+
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Revert_AC-15165, mtime 2025-12-15, https://github.com/smokeday-com/m/issues/85, remove >= 2.4.7-p11)
+        return $cacheKey;
     }
 }
