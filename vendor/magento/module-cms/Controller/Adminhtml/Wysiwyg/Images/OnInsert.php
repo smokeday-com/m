@@ -16,6 +16,14 @@ use Magento\Framework\Registry;
 class OnInsert extends Images implements HttpPostActionInterface
 {
     /**
+     * Authorization for inserting files
+     *
+     * @see _isAllowed()
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+    public const ADMIN_RESOURCE = 'Magento_MediaGalleryUiApi::insert_assets';
+
+    /**
      * @var RawFactory
      */
     protected $resultRawFactory;

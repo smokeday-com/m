@@ -8,6 +8,8 @@ namespace Magento\InstantPurchase\Model;
 use Magento\Customer\Api\AddressRepositoryInterface;
 use Magento\Customer\Model\Address;
 use Magento\Customer\Model\AddressFactory;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Quote\Api\Data\ShippingMethodInterfaceFactory;
 use Magento\Vault\Api\PaymentTokenManagementInterface;
 
@@ -85,6 +87,12 @@ class InstantPurchaseOptionLoadingFactory
         $paymentToken = $this->paymentTokenManagement->getByPublicHash($paymentTokenPublicHash, $customerId);
         $shippingAddress = $this->getAddress($shippingAddressId);
         $billingAddress = $this->getAddress($billingAddressId);
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+        if ((int)$shippingAddress->getCustomerId() !== $customerId ||
+            (int)$billingAddress->getCustomerId() !== $customerId) {
+            throw new NoSuchEntityException(__('Address not found.'));
+        }
+
         $shippingMethod = $this->shippingMethodFactory->create()
             ->setCarrierCode($carrierCode)
             ->setMethodCode($shippingMethodCode);

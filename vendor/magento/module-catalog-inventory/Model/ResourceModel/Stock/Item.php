@@ -129,12 +129,18 @@ class Item extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         $data = parent::_prepareDataForTable($object, $table);
         $ifNullSql = $this->getConnection()->getIfNullSql('qty');
         if (!$object->isObjectNew() && $object->getQtyCorrection()) {
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+            $rawQty  = (float) $object->getQtyCorrection();
+            $safeQty = is_finite($rawQty) ? $rawQty : 0.0;
+
             if ($object->getQty() === null) {
                 $data['qty'] = null;
-            } elseif ($object->getQtyCorrection() < 0) {
-                $data['qty'] = new \Zend_Db_Expr($ifNullSql . '-' . abs((float) $object->getQtyCorrection()));
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+            } elseif ($safeQty < 0) {
+                $data['qty'] = new \Zend_Db_Expr($ifNullSql . '-' . abs($safeQty));
             } else {
-                $data['qty'] = new \Zend_Db_Expr($ifNullSql . '+' . $object->getQtyCorrection());
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+                $data['qty'] = new \Zend_Db_Expr($ifNullSql . '+' . $safeQty);
             }
         }
         return $data;

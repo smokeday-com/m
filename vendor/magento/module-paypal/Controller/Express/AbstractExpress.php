@@ -151,7 +151,8 @@ abstract class AbstractExpress extends AppAction implements
     protected function _initCheckout(CartInterface $quoteObject = null)
     {
         $quote = $quoteObject ? $quoteObject : $this->_getQuote();
-        if ($quote->getId()) {
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+        if ($quote->getId() && $this->isQuoteAllowedForUser($quote)) {
             $this->_getCheckoutSession()->setPayPalQuoteId($quote->getId());
         }
         if (!$quote->hasItems() || $quote->getHasError()) {
@@ -257,6 +258,23 @@ abstract class AbstractExpress extends AppAction implements
             }
         }
         return $this->_quote;
+    }
+
+    /**
+     * Checks if the quote is allowed for the current user.
+     *
+     * @param CartInterface $quote
+     * @return bool
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+    private function isQuoteAllowedForUser(CartInterface $quote): bool
+    {
+        if ((int)$quote->getId() === (int)$this->_getCheckoutSession()->getQuoteId()) {
+            return true;
+        }
+
+        return $this->_customerSession->isLoggedIn()
+            && (int)$quote->getCustomerId() === (int)$this->_customerSession->getCustomerId();
     }
 
     /**

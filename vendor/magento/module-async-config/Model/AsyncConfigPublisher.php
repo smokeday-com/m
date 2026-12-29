@@ -7,14 +7,18 @@ declare(strict_types=1);
 
 namespace Magento\AsyncConfig\Model;
 
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+use Magento\AsyncConfig\Api\AsyncConfigPublisherInterface;
 use Magento\AsyncConfig\Api\Data\AsyncConfigMessageInterfaceFactory;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Exception\FileSystemException;
 use Magento\Framework\Filesystem\Io\File;
 use Magento\Framework\MessageQueue\PublisherInterface;
 use Magento\Framework\Serialize\Serializer\Json;
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+use Magento\Framework\Filesystem\DirectoryList as FilesystemDirectoryList;
 
-class AsyncConfigPublisher implements \Magento\AsyncConfig\Api\AsyncConfigPublisherInterface
+class AsyncConfigPublisher implements AsyncConfigPublisherInterface
 {
     /**
      * @var PublisherInterface
@@ -32,7 +36,7 @@ class AsyncConfigPublisher implements \Magento\AsyncConfig\Api\AsyncConfigPublis
     private $serializer;
 
     /**
-     * @var \Magento\Framework\Filesystem\DirectoryList
+     * @var FilesystemDirectoryList
      */
     private $dir;
 
@@ -46,14 +50,15 @@ class AsyncConfigPublisher implements \Magento\AsyncConfig\Api\AsyncConfigPublis
      * @param AsyncConfigMessageInterfaceFactory $asyncConfigFactory
      * @param PublisherInterface $publisher
      * @param Json $json
-     * @param \Magento\Framework\Filesystem\DirectoryList $dir
+     * @param FilesystemDirectoryList $dir
      * @param File $file
      */
     public function __construct(
         AsyncConfigMessageInterfaceFactory $asyncConfigFactory,
         PublisherInterface $publisher,
         Json $json,
-        \Magento\Framework\Filesystem\DirectoryList $dir,
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+        FilesystemDirectoryList $dir,
         File $file
     ) {
         $this->asyncConfigFactory = $asyncConfigFactory;
@@ -100,7 +105,11 @@ class AsyncConfigPublisher implements \Magento\AsyncConfig\Api\AsyncConfigPublis
     private function changeImagePath(array &$fields)
     {
         foreach ($fields as &$data) {
-            if (!empty($data['value']['tmp_name'])) {
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+            if (!isset($data['value']) || !is_array($data['value'])) {
+                continue;
+            }
+            if (!empty($data['value']['tmp_name']) && is_uploaded_file($data['value']['tmp_name'])) {
                 $newPath =
                     $this->dir->getPath(DirectoryList::MEDIA) . '/' .
                     // phpcs:ignore Magento2.Functions.DiscouragedFunction
@@ -110,6 +119,9 @@ class AsyncConfigPublisher implements \Magento\AsyncConfig\Api\AsyncConfigPublis
                     $newPath
                 );
                 $data['value']['tmp_name'] = $newPath;
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+            } elseif (array_key_exists('tmp_name', $data['value'])) {
+                unset($data['value']['tmp_name']);
             }
         }
     }

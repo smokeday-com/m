@@ -143,6 +143,8 @@ class Gallery extends AbstractView
                     'isMain' => $this->isMainImage($image),
                     'type' => $mediaType !== null ? str_replace('external-', '', $mediaType) : '',
                     'videoUrl' => $image->getVideoUrl(),
+                    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+                    '__disableTmpl' => true,
                 ]
             );
             foreach ($this->getGalleryImagesConfig()->getItems() as $imageConfig) {
@@ -163,6 +165,8 @@ class Gallery extends AbstractView
                 'isMain' => true,
                 'type' => 'image',
                 'videoUrl' => null,
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/88, remove >= 2.4.7-p11)
+                '__disableTmpl' => true,
             ];
         }
         return json_encode($imagesItems);
