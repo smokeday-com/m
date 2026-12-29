@@ -161,7 +161,8 @@ class FileLock implements LockManagerInterface
      */
     private function getLockPath(string $name): string
     {
-        return $this->path . $name;
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+        return $this->path . hash('sha256', $name);
     }
 
     /**

@@ -10,6 +10,14 @@ use Laminas\Validator\EmailAddress as LaminasEmailAddress;
 class EmailAddress extends LaminasEmailAddress implements ValidatorInterface
 {
     /**
+     * Quoted Pattern
+     *
+     * @var string
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+    private const QUOTED_LOCAL_PART_PATTERN = '/^"/';
+
+    /**
      * @var string[]
      */
     protected $messageTemplates = [
@@ -54,5 +62,21 @@ class EmailAddress extends LaminasEmailAddress implements ValidatorInterface
     public function setValidateTld(bool $shouldValidate)
     {
         $this->getHostnameValidator()->setOptions(['useTldCheck' => $shouldValidate]);
+    }
+
+    /**
+     * @inheritdoc
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+    public function isValid($value)
+    {
+        if (is_string($value) && preg_match(self::QUOTED_LOCAL_PART_PATTERN, $value)) {
+            $this->setValue($value);
+            $this->error(self::INVALID_FORMAT);
+            return false;
+        }
+
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+        return parent::isValid($value);
     }
 }

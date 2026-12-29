@@ -18,6 +18,10 @@
             </argument>
         </arguments>
     </type>
+    <!-- 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11) -->
+    <type name="Magento\Customer\Api\CustomerRepositoryInterface">
+        <plugin name="restrictedSearchFields" type="Magento\Customer\Model\Plugin\CustomerRepository\RestrictedFieldsPlugin" sortOrder="1"/>
+    </type>
     <preference for="Magento\Customer\Api\AccountManagementInterface"
                 type="Magento\Customer\Model\AccountManagementApi" />
 </config>

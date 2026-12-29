@@ -165,37 +165,42 @@ class Save extends \Magento\Catalog\Controller\Adminhtml\Product\Action\Attribut
      */
     private function sanitizeProductAttributes($attributesData)
     {
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+        $normalised = [];
         foreach ($attributesData as $attributeCode => $value) {
             if ($attributeCode === ProductAttributeInterface::CODE_HAS_WEIGHT) {
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+                $normalised[$attributeCode] = $value;
                 continue;
             }
-
             $attribute = $this->eavConfig->getAttribute(\Magento\Catalog\Model\Product::ENTITY, $attributeCode);
-
             if (!$attribute->getAttributeId()) {
-                unset($attributesData[$attributeCode]);
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
                 continue;
             }
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+            $canonicalCode = $attribute->getAttributeCode();
 
             if ($attribute->getBackendType() === 'datetime') {
-                $attributesData[$attributeCode] = $this->filterDate(
+                $value = $this->filterDate(
                     $value,
                     $attribute->getFrontendInput() === 'datetime'
                 );
             } elseif ($attribute->getFrontendInput() === 'multiselect') {
-                // Check if 'Change' checkbox has been checked by admin for this attribute
-                $isChanged = (bool)$this->getRequest()->getPost('toggle_' . $attributeCode);
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+                $isChanged = (bool)$this->getRequest()->getPost('toggle_' . $canonicalCode);
                 if (!$isChanged) {
-                    unset($attributesData[$attributeCode]);
                     continue;
                 }
-                if (is_array($value)) {
-                    $value = implode(',', $value);
-                }
-                $attributesData[$attributeCode] = $value;
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+                $value = is_array($value) ? implode(',', $value) : $value;
             }
+
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+            $normalised[$canonicalCode] = $value;
         }
-        return $attributesData;
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+        return $normalised;
     }
 
     /**

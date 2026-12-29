@@ -50,7 +50,8 @@ class Sanitizer
             } elseif (!is_bool($config)
                 && !array_key_exists($key, $config)
                 && (is_string($datum) || $datum instanceof Phrase)
-                && preg_match('/\$\{.+\}/', (string)$datum)
+                # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+                && $this->validateSyntax((string)$datum)
             ) {
                 //Templating is not disabled for all properties or for this property specifically
                 //Property is a string that contains template syntax, so we are disabling its rendering
@@ -63,6 +64,18 @@ class Sanitizer
         }
 
         return $data;
+    }
+
+    /**
+     * Validate value syntax.
+     *
+     * @param string $value
+     * @return bool
+     */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+    private function validateSyntax(string $value): bool
+    {
+        return strpos($value, '${') !== false && strpos($value, '${{') === false;
     }
 
     /**

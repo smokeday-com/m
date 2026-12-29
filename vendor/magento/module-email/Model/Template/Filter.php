@@ -980,7 +980,15 @@ class Filter extends Template
         // If this template is a child of another template, skip processing so that the parent template will process
         // this directive. This is important as CSS inlining must operate on the entire HTML document.
         if ($this->isChildTemplate()) {
-            return $construction[0];
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (Adobe security hotfix APSB26-153, mtime 2026-10-15, https://github.com/smokeday-com/m/issues/87, remove >= 2.4.7-p11)
+            try {
+                return $this->deferToParent($construction[0]);
+            } catch (\Exception $e) {
+                throw new MailException(
+                    __('Unable to defer the "inlinecss" directive for later processing.'),
+                    $e
+                );
+            }
         }
 
         $params = $this->getParameters($construction[2]);
