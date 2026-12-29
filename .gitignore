@@ -40,15 +40,88 @@
 /vendor/magento/magento2-base
 /vendor/smokeday
 /vendor/tubalmartin
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Prevent Nexcess ModSecurity HTTP 429 greylisting in Warmer::executeRollingWarm() via synthetic X-Forwarded-For IP rotation + 429 retry/backoff, and restore CF-Connecting-IP as REMOTE_ADDR in app/bootstrap.php":
+# https://github.com/smokeday-com/m/issues/38
+!/app/bootstrap.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Prevent eager PHP session startup in Magento\Framework\Data\Form\FormKey during Built-in FPC HIT requests":
+# https://github.com/smokeday-com/m/issues/5
+!/app/etc/di.xml
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to adapt `pub/get.php` to Windows in Magento ≥ 2.4.2?" https://mage2.pro/t/6415
 !/pub/get.php
+# 2026-10-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Restore pub/static/.htaccess and track !/pub/static/.htaccess in .gitignore for static file signing (dev/static/sign = 1)":
+# https://github.com/smokeday-com/m/issues/44
+!/pub/static/.htaccess
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to fix interceptors generation on `bin/magento setup:di:compile` in Magento ≥ 2.2 in Windows?":
 # https://mage2.pro/t/4702
 !/setup/src/Magento/Setup/Module/Di/Code/Reader/ClassesScanner.php
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Replace unconditional global cat_c/cat_p cache flush in Amasty_VisualMerch ApplySorting::afterReindexAll() and CatalogCategoryProductReindex::execute() with differential per-category cat_c_<id> invalidation":
+# https://github.com/smokeday-com/m/issues/32
+!/vendor/amasty/module-visual-merchandiser/Cron/CatalogCategoryProductReindex.php
+!/vendor/amasty/module-visual-merchandiser/Plugin/Sorting/Model/Indexer/Summary/ApplySorting.php
+!/vendor/amasty/module-visual-merchandiser/etc/di.xml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
+# https://github.com/smokeday-com/m/issues/29
+!/vendor/amasty/mostviewed/Block/Widget/Related.php
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Make Amasty\Mostviewed\Model\Indexer\ProductIndexer::doReindex() cache invalidation differential so unchanged product-rule associations do not flush cat_p_<id>":
+# https://github.com/smokeday-com/m/issues/36
+!/vendor/amasty/mostviewed/Model/Indexer/ProductIndexer.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Reschedule amasty_mostviewed_build_together_index cron job from hourly (5 * * * *) to daily off-peak (5 9 * * *)":
+# https://github.com/smokeday-com/m/issues/8
+!/vendor/amasty/mostviewed/etc/crontab.xml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Optimize Auctane_Api (ShipStation) carrier rate collection with Redis caching and empty address guard, and skip setCollectShippingRates(true) inside POST /checkout/cart/add":
+# https://github.com/smokeday-com/m/issues/22
+!/vendor/auctane/api/Model/Carrier/Shipping.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Fix PHP 8.2 Deprecated Functionality exception in Klaviyo\Reclaim\Block\Catalog\Product\ViewedProduct::getFinalPrice() when final_price is null":
+# https://github.com/smokeday-com/m/issues/9
+!/vendor/klaviyo/magento2-extension/Block/Catalog/Product/ViewedProduct.php
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Fix synchronous Klevu customerData XHR freeze (682ms) and upgrade page-cache:warm --all to warm Cloudflare Edge across all catalog URLs using persistent curl handles":
+# https://github.com/smokeday-com/m/issues/39
+!/vendor/klevu/module-frontend-js/Constants.php
+!/vendor/klevu/module-frontend-js/Model/CustomerData.php
+!/vendor/klevu/module-frontend-js/view/frontend/templates/html/head/init_session_data.phtml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Eliminate 5.18s admin notification overhead in Mirasvit_Core, Route_Route, and Klevu_Search MessageList checks and remove render-blocking Google Fonts on Dashboard":
+# https://github.com/smokeday-com/m/issues/16
+!/vendor/klevu/module-productsearch/etc/adminhtml/di.xml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Optimize Magefan_Blog and Olegnax_Athlete2 (Olegnax_ProductSlider, Olegnax_MegaMenu, InlineCss, Olegnax_ProductLabel, ProductImage) storefront performance":
+# https://github.com/smokeday-com/m/issues/20
+!/vendor/magefan/module-blog/Block/Catalog/Product/RelatedPosts.php
+!/vendor/magefan/module-blog/Block/Post/PostList/AbstractList.php
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Prevent App\Cache::clean() from wiping Redis DB 1 (page_cache) during setup:di:compile and add Origin-direct fallback to Warmer when Cloudflare Edge returns HIT with in_fpc=false":
+# https://github.com/smokeday-com/m/issues/42
+!/vendor/magento/framework/App/Cache.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Emit Cache-Tag HTTP header from Magento\Framework\App\PageCache\Kernel and automatically purge Cloudflare Edge Cache on cache invalidation events":
+# https://github.com/smokeday-com/m/issues/12
+!/vendor/magento/framework/App/Cache/Manager.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Normalize marketing tracking query parameters in Magento\Framework\App\PageCache\Identifier::getValue() for Built-in FPC":
+# https://github.com/smokeday-com/m/issues/13
+!/vendor/magento/framework/App/PageCache/Identifier.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Emit Cache-Tag HTTP header from Magento\Framework\App\PageCache\Kernel and automatically purge Cloudflare Edge Cache on cache invalidation events":
+# https://github.com/smokeday-com/m/issues/12
+!/vendor/magento/framework/App/PageCache/Kernel.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Eliminate the code generator's defect under ionCube":
+# https://github.com/smokeday-com/m/issues/2
+!/vendor/magento/framework/Code/Generator/EntityAbstract.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to fix catalog images in Magento ≥ 2.3.5 in Windows?" https://mage2.pro/t/6210
@@ -61,10 +134,46 @@
 # in Magento 2.4-develop in Windows?" https://mage2.pro/t/6178
 !/vendor/magento/framework/Interception/PluginListGenerator.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Raise PhpCookieManager::MAX_NUM_COOKIES from 50 to 150 to prevent system.log warning spam caused by 39 third-party marketing cookies":
+# https://github.com/smokeday-com/m/issues/10
+!/vendor/magento/framework/Stdlib/Cookie/PhpCookieManager.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to fix the «Invalid template file» / «require_js.phtml» failure for Magento ≥ 2.4.5 in Windows?"
 # https://mage2.pro/t/6339
 !/vendor/magento/framework/View/Element/Template/File/Validator.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Eliminate redundant COUNT(DISTINCT) full-table scans on Dashboard grids and enable BLOCK_HTML caching on Customers Most grid":
+# https://github.com/smokeday-com/m/issues/17
+!/vendor/magento/module-backend/Block/Dashboard/Grid.php
+!/vendor/magento/module-backend/Block/Dashboard/Tab/Customers/Most.php
+!/vendor/magento/module-backend/view/adminhtml/templates/dashboard/grid.phtml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
+# https://github.com/smokeday-com/m/issues/27
+!/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
+# https://github.com/smokeday-com/m/issues/29
+!/vendor/magento/module-catalog-widget/Block/Product/ProductsList.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
+# https://github.com/smokeday-com/m/issues/29
+!/vendor/magento/module-catalog/Block/Product/ProductList/Related.php
+!/vendor/magento/module-catalog/Block/Product/ProductList/Upsell.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
+# https://github.com/smokeday-com/m/issues/27
+!/vendor/magento/module-catalog/Model/Category/Link/SaveHandler.php
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Eliminate all-category FPC eviction fan-out in Magento_Elasticsearch IndexerHandler::updateCacheContext() and Category\Product\Action\Rows":
+# https://github.com/smokeday-com/m/issues/41
+!/vendor/magento/module-catalog/Model/Indexer/Category/Product.php
+!/vendor/magento/module-catalog/Model/Indexer/Category/Product/Action/Rows.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
+# https://github.com/smokeday-com/m/issues/27
+!/vendor/magento/module-catalog/Model/Indexer/Product/Category/Action/Rows.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to fix URLs of catalog images in Windows for Magento ≥ 2.3.0?": https://mage2.pro/t/6413
@@ -76,205 +185,58 @@
 # https://github.com/mydreamday-fi/site/issues/17
 !/vendor/magento/module-catalog/Model/View/Asset/Image.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Eliminate the code generator's defect under ionCube":
-# https://github.com/smokeday-com/m/issues/2
-!/vendor/magento/framework/Code/Generator/EntityAbstract.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Prevent eager PHP session startup in Magento\Framework\Data\Form\FormKey during Built-in FPC HIT requests":
-# https://github.com/smokeday-com/m/issues/5
-!/app/etc/di.xml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Reschedule amasty_mostviewed_build_together_index cron job from hourly (5 * * * *) to daily off-peak (5 9 * * *)":
-# https://github.com/smokeday-com/m/issues/8
-!/vendor/amasty/mostviewed/etc/crontab.xml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Fix PHP 8.2 Deprecated Functionality exception in Klaviyo\Reclaim\Block\Catalog\Product\ViewedProduct::getFinalPrice() when final_price is null":
-# https://github.com/smokeday-com/m/issues/9
-!/vendor/klaviyo/magento2-extension/Block/Catalog/Product/ViewedProduct.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Raise PhpCookieManager::MAX_NUM_COOKIES from 50 to 150 to prevent system.log warning spam caused by 39 third-party marketing cookies":
-# https://github.com/smokeday-com/m/issues/10
-!/vendor/magento/framework/Stdlib/Cookie/PhpCookieManager.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Allow Magento\Cms\Controller\Noroute\Index (404 Not Found) responses to be cached in Built-in FPC and strip Set-Cookie: PHPSESSID":
-# https://github.com/smokeday-com/m/issues/11
-!/vendor/magento/module-cms/Controller/Noroute/Index.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Emit Cache-Tag HTTP header from Magento\Framework\App\PageCache\Kernel and automatically purge Cloudflare Edge Cache on cache invalidation events":
-# https://github.com/smokeday-com/m/issues/12
-!/vendor/magento/framework/App/Cache/Manager.php
-!/vendor/magento/framework/App/PageCache/Kernel.php
-!/vendor/magento/module-page-cache/Model/Cache/Type.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Normalize marketing tracking query parameters in Magento\Framework\App\PageCache\Identifier::getValue() for Built-in FPC":
-# https://github.com/smokeday-com/m/issues/13
-!/vendor/magento/framework/App/PageCache/Identifier.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Invalidate Built-in FPC and Cloudflare Edge Cache on mass product attribute/status updates and catalogrule_after_apply":
-# https://github.com/smokeday-com/m/issues/14
-!/vendor/magento/module-page-cache/etc/events.xml
-!/vendor/magento/module-page-cache/Observer/FlushCacheByTags.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Eliminate 5.18s admin notification overhead in Mirasvit_Core, Route_Route, and Klevu_Search MessageList checks and remove render-blocking Google Fonts on Dashboard":
-# https://github.com/smokeday-com/m/issues/16
-!/vendor/klevu/module-productsearch/etc/adminhtml/di.xml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Eliminate redundant COUNT(DISTINCT) full-table scans on Dashboard grids and enable BLOCK_HTML caching on Customers Most grid":
-# https://github.com/smokeday-com/m/issues/17
-!/vendor/magento/module-backend/Block/Dashboard/Grid.php
-!/vendor/magento/module-backend/Block/Dashboard/Tab/Customers/Most.php
-!/vendor/magento/module-backend/view/adminhtml/templates/dashboard/grid.phtml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
-# https://github.com/smokeday-com/m/issues/19
-!/vendor/magento/module-page-cache/Console/Command/WarmCacheCommand.php
-!/vendor/magento/module-page-cache/Model/Cache/Warmer.php
-!/vendor/magento/module-page-cache/Model/Cron/WarmCache.php
-!/vendor/magento/module-page-cache/etc/crontab.xml
-!/vendor/magento/module-page-cache/etc/di.xml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Optimize Magefan_Blog and Olegnax_Athlete2 (Olegnax_ProductSlider, Olegnax_MegaMenu, InlineCss, Olegnax_ProductLabel, ProductImage) storefront performance":
-# https://github.com/smokeday-com/m/issues/20
-!/vendor/magefan/module-blog/Block/Catalog/Product/RelatedPosts.php
-!/vendor/magefan/module-blog/Block/Post/PostList/AbstractList.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Optimize Auctane_Api (ShipStation) carrier rate collection with Redis caching and empty address guard, and skip setCollectShippingRates(true) inside POST /checkout/cart/add":
 # https://github.com/smokeday-com/m/issues/22
-!/vendor/auctane/api/Model/Carrier/Shipping.php
 !/vendor/magento/module-checkout/Controller/Cart/Add.php
 !/vendor/magento/module-checkout/Model/Cart.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Skip checkout-only Signifyd and Vault config providers on /checkout/cart/ in CompositeConfigProvider and skip Magento_Csp header rendering on AJAX/POST requests":
 # https://github.com/smokeday-com/m/issues/25
 !/vendor/magento/module-checkout/Model/CompositeConfigProvider.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Allow Magento\Cms\Controller\Noroute\Index (404 Not Found) responses to be cached in Built-in FPC and strip Set-Cookie: PHPSESSID":
+# https://github.com/smokeday-com/m/issues/11
+!/vendor/magento/module-cms/Controller/Noroute/Index.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Skip checkout-only Signifyd and Vault config providers on /checkout/cart/ in CompositeConfigProvider and skip Magento_Csp header rendering on AJAX/POST requests":
+# https://github.com/smokeday-com/m/issues/25
 !/vendor/magento/module-csp/Observer/Render.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
-# https://github.com/smokeday-com/m/issues/27
-!/vendor/magento/module-catalog/Model/Indexer/Product/Category/Action/Rows.php
-!/vendor/magento/module-catalog/Model/Category/Link/SaveHandler.php
-!/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
-# https://github.com/smokeday-com/m/issues/29
-!/vendor/amasty/mostviewed/Block/Widget/Related.php
-!/vendor/magento/module-catalog-widget/Block/Product/ProductsList.php
-!/vendor/magento/module-catalog/Block/Product/ProductList/Related.php
-!/vendor/magento/module-catalog/Block/Product/ProductList/Upsell.php
-# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Replace unconditional global cat_c/cat_p cache flush in Amasty_VisualMerch ApplySorting::afterReindexAll() and CatalogCategoryProductReindex::execute() with differential per-category cat_c_<id> invalidation":
-# https://github.com/smokeday-com/m/issues/32
-!/vendor/amasty/module-visual-merchandiser/Cron/CatalogCategoryProductReindex.php
-!/vendor/amasty/module-visual-merchandiser/Plugin/Sorting/Model/Indexer/Summary/ApplySorting.php
-!/vendor/amasty/module-visual-merchandiser/etc/di.xml
-# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Make Amasty\Mostviewed\Model\Indexer\ProductIndexer::doReindex() cache invalidation differential so unchanged product-rule associations do not flush cat_p_<id>":
-# https://github.com/smokeday-com/m/issues/36
-!/vendor/amasty/mostviewed/Model/Indexer/ProductIndexer.php
-# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Prevent Nexcess ModSecurity HTTP 429 greylisting in Warmer::executeRollingWarm() via synthetic X-Forwarded-For IP rotation + 429 retry/backoff, and restore CF-Connecting-IP as REMOTE_ADDR in app/bootstrap.php":
-# https://github.com/smokeday-com/m/issues/38
-!/app/bootstrap.php
-# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Fix synchronous Klevu customerData XHR freeze (682ms) and upgrade page-cache:warm --all to warm Cloudflare Edge across all catalog URLs using persistent curl handles":
-# https://github.com/smokeday-com/m/issues/39
-!/vendor/klevu/module-frontend-js/Constants.php
-!/vendor/klevu/module-frontend-js/Model/CustomerData.php
-!/vendor/klevu/module-frontend-js/view/frontend/templates/html/head/init_session_data.phtml
 # 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Eliminate all-category FPC eviction fan-out in Magento_Elasticsearch IndexerHandler::updateCacheContext() and Category\Product\Action\Rows":
 # https://github.com/smokeday-com/m/issues/41
-!/vendor/magento/module-catalog/Model/Indexer/Category/Product.php
-!/vendor/magento/module-catalog/Model/Indexer/Category/Product/Action/Rows.php
 !/vendor/magento/module-elasticsearch/Model/Indexer/Fulltext/Plugin/Category/Product/Action/Rows.php
 !/vendor/magento/module-elasticsearch/Model/Indexer/IndexerHandler.php
-# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Prevent App\Cache::clean() from wiping Redis DB 1 (page_cache) during setup:di:compile and add Origin-direct fallback to Warmer when Cloudflare Edge returns HIT with in_fpc=false":
-# https://github.com/smokeday-com/m/issues/42
-!/vendor/magento/framework/App/Cache.php
-# 2026-10-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Restore pub/static/.htaccess and track !/pub/static/.htaccess in .gitignore for static file signing (dev/static/sign = 1)":
-# https://github.com/smokeday-com/m/issues/44
-!/pub/static/.htaccess
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
+# https://github.com/smokeday-com/m/issues/19
+!/vendor/magento/module-page-cache/Console/Command/WarmCacheCommand.php
 # 2026-10-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Disable catalog/seo/product_use_categories (M-PRODUCT-URL-1) and normalize category-prefixed product URLs to canonical product URLs in Identifier::getValue() and IdentifierForSave::getValue() (M-PRODUCT-URL-2 / M-PRODUCT-URL-3)":
 # https://github.com/smokeday-com/m/issues/45
 !/vendor/magento/module-page-cache/Model/App/Request/Http/IdentifierForSave.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Emit Cache-Tag HTTP header from Magento\Framework\App\PageCache\Kernel and automatically purge Cloudflare Edge Cache on cache invalidation events":
+# https://github.com/smokeday-com/m/issues/12
+!/vendor/magento/module-page-cache/Model/Cache/Type.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
+# https://github.com/smokeday-com/m/issues/19
+!/vendor/magento/module-page-cache/Model/Cache/Warmer.php
+!/vendor/magento/module-page-cache/Model/Cron/WarmCache.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Invalidate Built-in FPC and Cloudflare Edge Cache on mass product attribute/status updates and catalogrule_after_apply":
+# https://github.com/smokeday-com/m/issues/14
+!/vendor/magento/module-page-cache/Observer/FlushCacheByTags.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
+# https://github.com/smokeday-com/m/issues/19
+!/vendor/magento/module-page-cache/etc/crontab.xml
+!/vendor/magento/module-page-cache/etc/di.xml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Invalidate Built-in FPC and Cloudflare Edge Cache on mass product attribute/status updates and catalogrule_after_apply":
+# https://github.com/smokeday-com/m/issues/14
+!/vendor/magento/module-page-cache/etc/events.xml
 # 2026-10-30 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Force live sales_order queries for short dashboard ranges (today, 24h, 7d) in Order\Collection::checkIsLive($range) when sales/dashboard/use_aggregated_data = 1":
 # https://github.com/smokeday-com/m/issues/46
 !/vendor/magento/module-reports/Model/ResourceModel/Order/Collection.php
-!/lib/web/underscore.js
-!/pub/errors/processor.php
-!/vendor/magento/framework/Escaper.php
-!/vendor/magento/framework/Filter/Template.php
-!/vendor/magento/framework/Filter/Template/SignatureProvider.php
-!/vendor/magento/framework/Lock/Backend/FileLock.php
-!/vendor/magento/framework/Validator/EmailAddress.php
-!/vendor/magento/framework/Validator/HTML/ConfigurableWYSIWYGValidator.php
-!/vendor/magento/framework/View/Element/BlockFactory.php
-!/vendor/magento/framework/View/Element/UiComponent/DataProvider/Sanitizer.php
-!/vendor/magento/framework/View/Layout/Generator/Block.php
-!/vendor/magento/framework/Webapi/ErrorProcessor.php
-!/vendor/magento/module-async-config/Model/AsyncConfigPublisher.php
-!/vendor/magento/module-backend/Model/Widget/Grid/Row/UrlGeneratorFactory.php
-!/vendor/magento/module-backup/Controller/Adminhtml/Index/Rollback.php
-!/vendor/magento/module-catalog-inventory/Model/ResourceModel/Stock/Item.php
-!/vendor/magento/module-catalog-inventory/Observer/SaveInventoryDataObserver.php
-!/vendor/magento/module-catalog-url-rewrite-graph-ql/etc/di.xml
-!/vendor/magento/module-catalog/Block/Product/View/Gallery.php
-!/vendor/magento/module-catalog/Block/Ui/ProductViewCounter.php
-!/vendor/magento/module-catalog/Controller/Adminhtml/Product/Action/Attribute/Save.php
-!/vendor/magento/module-checkout/Model/GuestPaymentInformationManagement.php
-!/vendor/magento/module-checkout/Model/GuestShippingInformationManagement.php
-!/vendor/magento/module-checkout/Model/GuestTotalsInformationManagement.php
-!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/DeleteFiles.php
-!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/DeleteFolder.php
-!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/NewFolder.php
-!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/OnInsert.php
-!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/Upload.php
-!/vendor/magento/module-cms/etc/module.xml
-!/vendor/magento/module-csp/Model/Deploy/Package/Processor/PostProcessor/Integrity.php
-!/vendor/magento/module-csp/Model/Deploy/Package/Processor/PostProcessor/Map.php
-!/vendor/magento/module-csp/Model/SubresourceIntegrityCollector.php
-!/vendor/magento/module-csp/Model/SubresourceIntegrityRepository.php
-!/vendor/magento/module-csp/Plugin/RemoveAllAssetIntegrityHashes.php
-!/vendor/magento/module-csp/Plugin/StoreAssetIntegrityHashes.php
-!/vendor/magento/module-csp/etc/di.xml
-!/vendor/magento/module-customer-graph-ql/Model/Context/AddUserInfoToContext.php
-!/vendor/magento/module-customer/Controller/Account/Edit.php
-!/vendor/magento/module-customer/Model/ForgotPasswordToken/GetCustomerByToken.php
-!/vendor/magento/module-customer/etc/config.xml
-!/vendor/magento/module-customer/etc/di.xml
-!/vendor/magento/module-customer/etc/graphql/di.xml
-!/vendor/magento/module-customer/etc/webapi_rest/di.xml
-!/vendor/magento/module-customer/etc/webapi_soap/di.xml
-!/vendor/magento/module-customer/i18n/en_US.csv
-!/vendor/magento/module-email/Block/Adminhtml/Template/Preview.php
-!/vendor/magento/module-email/Model/AbstractTemplate.php
-!/vendor/magento/module-email/Model/Template/Filter.php
-!/vendor/magento/module-gift-message/Model/GuestCartRepository.php
-!/vendor/magento/module-gift-message/Model/GuestItemRepository.php
-!/vendor/magento/module-import-export/Controller/Adminhtml/Export/File/Delete.php
-!/vendor/magento/module-instant-purchase/Model/InstantPurchaseOptionLoadingFactory.php
-!/vendor/magento/module-newsletter/Block/Adminhtml/Queue/Preview.php
-!/vendor/magento/module-newsletter/Block/Adminhtml/Template/Preview.php
-!/vendor/magento/module-paypal/Controller/Express/AbstractExpress.php
-!/vendor/magento/module-persistent/etc/di.xml
-!/vendor/magento/module-quote/Model/GuestCart/GuestBillingAddressManagement.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestCartItemRepository.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestCartManagement.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestCartRepository.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestCartTotalManagement.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestCartTotalRepository.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestCouponManagement.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestPaymentMethodManagement.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestShippingAddressManagement.php
-!/vendor/magento/module-quote/Model/GuestCart/GuestShippingMethodManagement.php
-!/vendor/magento/module-quote/etc/di.xml
-!/vendor/magento/module-quote/etc/webapi_rest/di.xml
-!/vendor/magento/module-quote/i18n/en_US.csv
-!/vendor/magento/module-review/Controller/Adminhtml/Product/Save.php
-!/vendor/magento/module-sales/view/adminhtml/web/order/create/scripts.js
-!/vendor/magento/module-store/etc/config.xml
-!/vendor/magento/module-translation/Model/Inline/Parser.php
