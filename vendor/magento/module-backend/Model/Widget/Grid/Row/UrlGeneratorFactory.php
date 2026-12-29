@@ -36,11 +36,13 @@ class UrlGeneratorFactory
      */
     public function createUrlGenerator($generatorClassName, array $arguments = [])
     {
-        $rowUrlGenerator = $this->_objectManager->create($generatorClassName, $arguments);
-        if (false === $rowUrlGenerator instanceof \Magento\Backend\Model\Widget\Grid\Row\GeneratorInterface) {
+        // Validate the type BEFORE instantiation.
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (APSB26-146 / VULN-39341, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/86, remove >= 2.4.7-p11)
+        if (!is_a($generatorClassName, \Magento\Backend\Model\Widget\Grid\Row\GeneratorInterface::class, true)) {
             throw new \InvalidArgumentException('Passed wrong parameters');
         }
 
-        return $rowUrlGenerator;
+        # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (APSB26-146 / VULN-39341, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/86, remove >= 2.4.7-p11)
+        return $this->_objectManager->create($generatorClassName, $arguments);
     }
 }

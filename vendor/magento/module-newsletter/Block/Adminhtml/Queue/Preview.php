@@ -16,6 +16,12 @@ class Preview extends \Magento\Newsletter\Block\Adminhtml\Template\Preview
     /**
      * @var string
      */
+    # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk (APSB26-146 / VULN-39341, mtime 2026-09-30, https://github.com/smokeday-com/m/issues/86, remove >= 2.4.7-p11)
+    protected const ADMIN_RESOURCE = 'Magento_Newsletter::queue';
+
+    /**
+     * @var string
+     */
     protected $profilerName = "newsletter_queue_proccessing";
 
     /**
