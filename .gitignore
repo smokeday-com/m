@@ -48,6 +48,12 @@
 # "Prevent eager PHP session startup in Magento\Framework\Data\Form\FormKey during Built-in FPC HIT requests":
 # https://github.com/smokeday-com/m/issues/5
 !/app/etc/di.xml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/lib/web/underscore.js
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Adapt the website to Windows-based servers": https://github.com/smokeday-com/m/issues/1
 # 2) "How to adapt `pub/get.php` to Windows in Magento ≥ 2.4.2?" https://mage2.pro/t/6415
@@ -206,6 +212,12 @@
 # https://adobe.com/trust/security/products/commerce/apsb26-146.html
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
 !/vendor/magento/framework/Webapi/ErrorProcessor.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-async-config/Model/AsyncConfigPublisher.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Eliminate redundant COUNT(DISTINCT) full-table scans on Dashboard grids and enable BLOCK_HTML caching on Customers Most grid":
 # https://github.com/smokeday-com/m/issues/17
@@ -219,11 +231,29 @@
 # https://adobe.com/trust/security/products/commerce/apsb26-146.html
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11, >= 2.4.8-p6, or >= 2.4.9-p1.
 !/vendor/magento/module-backend/Model/Widget/Grid/Row/UrlGeneratorFactory.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-backup/Controller/Adminhtml/Index/Rollback.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
 # https://github.com/smokeday-com/m/issues/29
 !/vendor/magento/module-catalog/Block/Product/ProductList/Related.php
 !/vendor/magento/module-catalog/Block/Product/ProductList/Upsell.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog/Block/Product/View/Gallery.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog/Block/Ui/ProductViewCounter.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-10-15 Adobe security hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/87
@@ -257,6 +287,24 @@
 # "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
 # https://github.com/smokeday-com/m/issues/27
 !/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-inventory/Model/ResourceModel/Stock/Item.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-inventory/Observer/SaveInventoryDataObserver.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-catalog-url-rewrite-graph-ql/etc/di.xml
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
 # https://github.com/smokeday-com/m/issues/29
@@ -270,10 +318,64 @@
 # "Skip checkout-only Signifyd and Vault config providers on /checkout/cart/ in CompositeConfigProvider and skip Magento_Csp header rendering on AJAX/POST requests":
 # https://github.com/smokeday-com/m/issues/25
 !/vendor/magento/module-checkout/Model/CompositeConfigProvider.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-checkout/Model/GuestPaymentInformationManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-checkout/Model/GuestShippingInformationManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-checkout/Model/GuestTotalsInformationManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/DeleteFiles.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/DeleteFolder.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/NewFolder.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/OnInsert.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-cms/Controller/Adminhtml/Wysiwyg/Images/Upload.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Allow Magento\Cms\Controller\Noroute\Index (404 Not Found) responses to be cached in Built-in FPC and strip Set-Cookie: PHPSESSID":
 # https://github.com/smokeday-com/m/issues/11
 !/vendor/magento/module-cms/Controller/Noroute/Index.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-cms/etc/module.xml
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record Revert_AC-15165 module-csp patch via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/85
@@ -290,6 +392,18 @@
 # "Skip checkout-only Signifyd and Vault config providers on /checkout/cart/ in CompositeConfigProvider and skip Magento_Csp header rendering on AJAX/POST requests":
 # https://github.com/smokeday-com/m/issues/25
 !/vendor/magento/module-csp/Observer/Render.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-customer/Controller/Account/Edit.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-customer/etc/config.xml
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-10-15 Adobe security hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/87
@@ -326,6 +440,12 @@
 # 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-customer/Model/ForgotPasswordToken/GetCustomerByToken.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-customer-graph-ql/Model/Context/AddUserInfoToContext.php
 # 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Eliminate all-category FPC eviction fan-out in Magento_Elasticsearch IndexerHandler::updateCacheContext() and Category\Product\Action\Rows":
 # https://github.com/smokeday-com/m/issues/41
@@ -351,6 +471,30 @@
 # 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-email/Model/Template/Filter.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-gift-message/Model/GuestCartRepository.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-gift-message/Model/GuestItemRepository.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-import-export/Controller/Adminhtml/Export/File/Delete.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-instant-purchase/Model/InstantPurchaseOptionLoadingFactory.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing APSB26-146 (VULN-39341 / CVE-2026-75650) hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/86
@@ -396,12 +540,120 @@
 # https://github.com/smokeday-com/m/issues/14
 !/vendor/magento/module-page-cache/Observer/FlushCacheByTags.php
 # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-paypal/Controller/Express/AbstractExpress.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # 1) "Record pre-existing 2026-10-15 Adobe security hotfix via two-step clean baseline":
 # https://github.com/smokeday-com/m/issues/87
 # 2) Applied earlier on Smokeday (mtime 2026-10-15 05:46:02 +0000) from official Adobe security hotfix (APSB26-153 / 2.4.7-p11 backport).
 # 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
 !/vendor/magento/module-persistent/etc/di.xml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/etc/di.xml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/etc/webapi_rest/di.xml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/i18n/en_US.csv
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestBillingAddressManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestCartItemRepository.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestCartManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestCartRepository.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestCartTotalManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestCartTotalRepository.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestCouponManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestPaymentMethodManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestShippingAddressManagement.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-quote/Model/GuestCart/GuestShippingMethodManagement.php
 # 2026-10-30 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Force live sales_order queries for short dashboard ranges (today, 24h, 7d) in Order\Collection::checkIsLive($range) when sales/dashboard/use_aggregated_data = 1":
 # https://github.com/smokeday-com/m/issues/46
 !/vendor/magento/module-reports/Model/ResourceModel/Order/Collection.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-review/Controller/Adminhtml/Product/Save.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-sales/view/adminhtml/web/order/create/scripts.js
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-store/etc/config.xml
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record pre-existing 2026-09-30 Adobe security hotfix via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/88
+# 2) Applied earlier on Smokeday (mtime 2026-09-30 12:33-12:34 +0000) from official Adobe security hotfix.
+# 3) Remove this core override after upgrading Magento to >= 2.4.7-p11.
+!/vendor/magento/module-translation/Model/Inline/Parser.php
