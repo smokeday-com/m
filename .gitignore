@@ -74,6 +74,11 @@
 # 2) "How to fix interceptors generation on `bin/magento setup:di:compile` in Magento ≥ 2.2 in Windows?":
 # https://mage2.pro/t/4702
 !/setup/src/Magento/Setup/Module/Di/Code/Reader/ClassesScanner.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Drop unused CREATE ROUTINE and ALTER ROUTINE checks from DbValidator.php":
+# https://github.com/smokeday-com/m/issues/92
+# 2) Magento 2 Open Source 2.4.7–2.4.8 defines zero stored routines (hardcoded in magento/magento2@9e8fc4204e9 MAGETWO-42678); Nexcess MariaDB 10.5.29 grants all 14 active DDL/DML/TRIGGER privileges without routine grants.
+!/setup/src/Magento/Setup/Validator/DbValidator.php
 # 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Replace unconditional global cat_c/cat_p cache flush in Amasty_VisualMerch ApplySorting::afterReindexAll() and CatalogCategoryProductReindex::execute() with differential per-category cat_c_<id> invalidation":
 # https://github.com/smokeday-com/m/issues/32
