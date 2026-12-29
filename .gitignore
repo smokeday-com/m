@@ -65,20 +65,20 @@
 # "Replace unconditional global cat_c/cat_p cache flush in Amasty_VisualMerch ApplySorting::afterReindexAll() and CatalogCategoryProductReindex::execute() with differential per-category cat_c_<id> invalidation":
 # https://github.com/smokeday-com/m/issues/32
 !/vendor/amasty/module-visual-merchandiser/Cron/CatalogCategoryProductReindex.php
-!/vendor/amasty/module-visual-merchandiser/Plugin/Sorting/Model/Indexer/Summary/ApplySorting.php
 !/vendor/amasty/module-visual-merchandiser/etc/di.xml
+!/vendor/amasty/module-visual-merchandiser/Plugin/Sorting/Model/Indexer/Summary/ApplySorting.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
 # https://github.com/smokeday-com/m/issues/29
 !/vendor/amasty/mostviewed/Block/Widget/Related.php
-# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Make Amasty\Mostviewed\Model\Indexer\ProductIndexer::doReindex() cache invalidation differential so unchanged product-rule associations do not flush cat_p_<id>":
-# https://github.com/smokeday-com/m/issues/36
-!/vendor/amasty/mostviewed/Model/Indexer/ProductIndexer.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Reschedule amasty_mostviewed_build_together_index cron job from hourly (5 * * * *) to daily off-peak (5 9 * * *)":
 # https://github.com/smokeday-com/m/issues/8
 !/vendor/amasty/mostviewed/etc/crontab.xml
+# 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Make Amasty\Mostviewed\Model\Indexer\ProductIndexer::doReindex() cache invalidation differential so unchanged product-rule associations do not flush cat_p_<id>":
+# https://github.com/smokeday-com/m/issues/36
+!/vendor/amasty/mostviewed/Model/Indexer/ProductIndexer.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Optimize Auctane_Api (ShipStation) carrier rate collection with Redis caching and empty address guard, and skip setCollectShippingRates(true) inside POST /checkout/cart/add":
 # https://github.com/smokeday-com/m/issues/22
@@ -149,14 +149,6 @@
 !/vendor/magento/module-backend/Block/Dashboard/Tab/Customers/Most.php
 !/vendor/magento/module-backend/view/adminhtml/templates/dashboard/grid.phtml
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
-# https://github.com/smokeday-com/m/issues/27
-!/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
-# https://github.com/smokeday-com/m/issues/29
-!/vendor/magento/module-catalog-widget/Block/Product/ProductsList.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
 # https://github.com/smokeday-com/m/issues/29
 !/vendor/magento/module-catalog/Block/Product/ProductList/Related.php
@@ -185,6 +177,14 @@
 # https://github.com/mydreamday-fi/site/issues/17
 !/vendor/magento/module-catalog/Model/View/Asset/Image.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Compute exact category membership/position diff in Product Category Indexer Rows::execute(), preserve non-zero category positions in SaveHandler::mergeCategoryLinks(), and restrict Stock CacheCleaner::clean() full-category flush to restocked products":
+# https://github.com/smokeday-com/m/issues/27
+!/vendor/magento/module-catalog-inventory/Model/Indexer/Stock/CacheCleaner.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Decouple cross-site product sliders (Olegnax_ProductSlider and Amasty_Mostviewed) from polluting host page X-Magento-Tags with individual product and category tags":
+# https://github.com/smokeday-com/m/issues/29
+!/vendor/magento/module-catalog-widget/Block/Product/ProductsList.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Optimize Auctane_Api (ShipStation) carrier rate collection with Redis caching and empty address guard, and skip setCollectShippingRates(true) inside POST /checkout/cart/add":
 # https://github.com/smokeday-com/m/issues/22
 !/vendor/magento/module-checkout/Controller/Cart/Add.php
@@ -197,6 +197,18 @@
 # "Allow Magento\Cms\Controller\Noroute\Index (404 Not Found) responses to be cached in Built-in FPC and strip Set-Cookie: PHPSESSID":
 # https://github.com/smokeday-com/m/issues/11
 !/vendor/magento/module-cms/Controller/Noroute/Index.php
+# 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# 1) "Record Revert_AC-15165 module-csp patch via two-step clean baseline":
+# https://github.com/smokeday-com/m/issues/85
+# 2) Applied earlier on Smokeday (mtime 2025-12-15 13:45:35 +0000) from patches/Revert_AC-15165_2.4.7-p8_composer.patch (reverts AC-15165 SRI changes in module-csp).
+# 3) Remove these overrides after upgrading Magento to >= 2.4.7-p11 once third-party SRI compatibility is verified.
+!/vendor/magento/module-csp/etc/di.xml
+!/vendor/magento/module-csp/Model/SubresourceIntegrityCollector.php
+!/vendor/magento/module-csp/Model/SubresourceIntegrityRepository.php
+!/vendor/magento/module-csp/Model/Deploy/Package/Processor/PostProcessor/Integrity.php
+!/vendor/magento/module-csp/Model/Deploy/Package/Processor/PostProcessor/Map.php
+!/vendor/magento/module-csp/Plugin/RemoveAllAssetIntegrityHashes.php
+!/vendor/magento/module-csp/Plugin/StoreAssetIntegrityHashes.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Skip checkout-only Signifyd and Vault config providers on /checkout/cart/ in CompositeConfigProvider and skip Magento_Csp header rendering on AJAX/POST requests":
 # https://github.com/smokeday-com/m/issues/25
@@ -204,12 +216,21 @@
 # 2026-10-28 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Eliminate all-category FPC eviction fan-out in Magento_Elasticsearch IndexerHandler::updateCacheContext() and Category\Product\Action\Rows":
 # https://github.com/smokeday-com/m/issues/41
-!/vendor/magento/module-elasticsearch/Model/Indexer/Fulltext/Plugin/Category/Product/Action/Rows.php
 !/vendor/magento/module-elasticsearch/Model/Indexer/IndexerHandler.php
+!/vendor/magento/module-elasticsearch/Model/Indexer/Fulltext/Plugin/Category/Product/Action/Rows.php
 # 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
 # https://github.com/smokeday-com/m/issues/19
 !/vendor/magento/module-page-cache/Console/Command/WarmCacheCommand.php
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
+# https://github.com/smokeday-com/m/issues/19
+!/vendor/magento/module-page-cache/etc/crontab.xml
+!/vendor/magento/module-page-cache/etc/di.xml
+# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+# "Invalidate Built-in FPC and Cloudflare Edge Cache on mass product attribute/status updates and catalogrule_after_apply":
+# https://github.com/smokeday-com/m/issues/14
+!/vendor/magento/module-page-cache/etc/events.xml
 # 2026-10-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Disable catalog/seo/product_use_categories (M-PRODUCT-URL-1) and normalize category-prefixed product URLs to canonical product URLs in Identifier::getValue() and IdentifierForSave::getValue() (M-PRODUCT-URL-2 / M-PRODUCT-URL-3)":
 # https://github.com/smokeday-com/m/issues/45
@@ -227,15 +248,6 @@
 # "Invalidate Built-in FPC and Cloudflare Edge Cache on mass product attribute/status updates and catalogrule_after_apply":
 # https://github.com/smokeday-com/m/issues/14
 !/vendor/magento/module-page-cache/Observer/FlushCacheByTags.php
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Implement event-driven and prioritized cron Full Page Cache & Cloudflare Edge Cache warmer (page-cache:warm / magento_pagecache_warm)":
-# https://github.com/smokeday-com/m/issues/19
-!/vendor/magento/module-page-cache/etc/crontab.xml
-!/vendor/magento/module-page-cache/etc/di.xml
-# 2026-10-26 Dmitrii Fediuk https://github.com/dmitrii-fediuk
-# "Invalidate Built-in FPC and Cloudflare Edge Cache on mass product attribute/status updates and catalogrule_after_apply":
-# https://github.com/smokeday-com/m/issues/14
-!/vendor/magento/module-page-cache/etc/events.xml
 # 2026-10-30 Dmitrii Fediuk https://github.com/dmitrii-fediuk
 # "Force live sales_order queries for short dashboard ranges (today, 24h, 7d) in Order\Collection::checkIsLive($range) when sales/dashboard/use_aggregated_data = 1":
 # https://github.com/smokeday-com/m/issues/46
