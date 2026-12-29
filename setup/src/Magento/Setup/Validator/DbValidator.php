@@ -177,8 +177,14 @@ class DbValidator
             'EXECUTE',
             'CREATE VIEW',
             'SHOW VIEW',
-            'CREATE ROUTINE',
-            'ALTER ROUTINE',
+            # 2026-12-29 Dmitrii Fediuk https://github.com/dmitrii-fediuk
+            # "Drop unused CREATE ROUTINE and ALTER ROUTINE checks from DbValidator.php":
+            # https://github.com/smokeday-com/m/issues/92
+            # Magento 2 Open Source 2.4.7–2.4.8 defines zero stored procedures/functions
+            # (hardcoded since magento/magento2@9e8fc4204e9 MAGETWO-42678, 2015-09-24);
+            # Nexcess MariaDB 10.5.29 grants all 14 active DDL/DML/TRIGGER privileges.
+            # 'CREATE ROUTINE',
+            # 'ALTER ROUTINE',
             'TRIGGER'
         ];
 
