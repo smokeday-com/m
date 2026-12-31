@@ -35,7 +35,10 @@ class Image extends \Magento\Catalog\Model\View\Asset\Image
         $pathEnding = substr($file, strpos($file, ".") + 1);
         if ($pathEnding == "gif" || $pathEnding == "GIF") {
             $path = substr($file, strpos($file, "/") + 1);
-            return $this->getContext()->getBaseUrl() . DIRECTORY_SEPARATOR . $path;
+			# 2026-12-31
+			# "Use forward slash in Mage4 EnableGIF image URL builder":
+			# https://github.com/smokeday-com/m/issues/93
+			return rtrim($this->getContext()->getBaseUrl(), '/') . '/' . ltrim($path, '/');
         } else {
             return parent::getUrl();
         }
